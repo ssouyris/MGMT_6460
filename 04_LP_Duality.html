@@ -6,14 +6,14 @@
 <script src="04_LP_Duality_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="04_LP_Duality_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="04_LP_Duality_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="04_LP_Duality_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.18">
+<link href="04_LP_Duality_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Sebastian Souyris">
   <title>Modeling and Optimization</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="04_LP_Duality_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="04_LP_Duality_files/libs/revealjs/dist/reveal.css">
   <style>
@@ -101,7 +101,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="04_LP_Duality_files/libs/revealjs/dist/theme/quarto-dd348c94d9a3ec2ef8066ebd1bb6de39.css">
+  <link rel="stylesheet" href="04_LP_Duality_files/libs/revealjs/dist/theme/quarto-c34a6d614cb407f2d4b386b990a45b75.css">
   <link href="04_LP_Duality_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="04_LP_Duality_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="04_LP_Duality_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -197,7 +197,7 @@
   </style>
   <!-- ============================================================
        fonts.html
-       Loaded through `include-in-header` in _quarto.yml, alongside
+       Loaded through `include-in-header` in _extension.yml, alongside
        mathjax-setup.html and ojs-local.html.
 
        WHAT THIS DOES
@@ -398,25 +398,20 @@
   </style>
   <!-- ============================================================
        mathjax-setup.html
-       Loaded through `include-in-header` in _quarto.yml, which places it
+       Loaded through `include-in-header` in _extension.yml, which places it
        in <head>, ahead of every Reveal plugin script. That position is
        what makes this work; see TIMING below.
 
        WHAT THIS DOES
 
        Renders the deck's mathematics with MathJax 4.1.3 in SVG output and
-       the Fira Math font, from a vendored tree, instead of the MathJax
-       2.7.9 that Quarto wires up for revealjs. Falls back to STIX Two Math
-       in a course whose mathjax/ still carries it; see FALLBACK below.
-
-       WHY FIRA MATH
-
-       The slide text is Source Sans 3, and Fira Math is sans-serif.
-       STIX Two Math (round 16 to round 28) is Times-like. Chosen in
-       September 2026 from a side-by-side page of the eleven MathJax 4.1.3
-       font packages typesetting the gallery's own formulas. Fira carries 24 dynamic range files to STIX's 25: it has
-       no dingbats or enclosed range, and adds latin-m, math-other and
-       up-int.
+       the Fira Math font, from the vendored mathjax/ tree, instead of the
+       MathJax 2.7.9 that Quarto wires up for revealjs. Fira Math is
+       sans-serif, to sit beside the Source Sans 3 text; it was chosen in
+       September 2026 from all eleven MathJax 4.1.3 font packages set side
+       by side on the gallery's own formulas (round 28). How the deck got
+       here from MathJax 2, then 3.2.2 with the TeX font, then 4 with STIX
+       Two Math, is in FIXES_APPLIED.md, rounds 3, 14 and 28.
 
        WHY IT IS NEEDED
 
@@ -426,43 +421,25 @@
        concepts, and Reveal's own math plugin defaults to its MathJax2
        variant (`plugin/math/plugin.js`:
        `const defaultTypesetter = MathJax2`). quarto-cli issue 4493 has
-       tracked this since February 2023 and sits on the Future milestone
-       with no documented workaround.
-
-       WHY NOT MATHJAX 2
-
-       MathJax 2's HTML-CSS output lays glyphs out as positioned HTML using
-       webfonts it fetches lazily, one face at a time, as it meets
-       characters that need them. That is the whole cause of round three of
-       this project: on a Mac the font resolver picked STIX, the vendored
-       tree carried only TeX, `fonts/STIX/fontdata.js` 404ed, and every
-       expression rendered as [Math Processing Error].
-
-       WHY MATHJAX 4 RATHER THAN 3
-
-       The font. MathJax 3.2.2 ships exactly one SVG font,
-       `output/svg/fonts/tex.js`; there is no STIX option in it at any
-       price. STIX Two Math is a MathJax 4 font package. This file carried
-       MathJax 3.2.2 and a single 2,275,113-byte tex-svg-full.js from
-       round 14 (September 2026) until the font change, and the note there
-       said MathJax 4 had been tested and rejected because it fetches font
-       glyph ranges and TeX extensions from a CDN at runtime. That
-       observation was right and the conclusion no longer holds: the
-       fetches are redirectable. Four settings below do it, each one found
-       by blocking every external host and reading what still 404ed.
+       tracked this since February 2023. MathJax 2 fetches its webfonts
+       lazily, one face at a time, and a missing face is a [Math Processing
+       Error] on every expression (round 3); MathJax 3.2.2 has one SVG
+       font, the TeX one.
 
        THE FOUR SETTINGS, AND WHAT EACH ONE FIXES
 
-       1. loader.paths['mathjax-fira'] (and 'mathjax-stix2' for FALLBACK)
+       MathJax 4 fetches font glyph ranges and TeX extensions from a CDN
+       at runtime unless told otherwise. Each setting below was found by
+       blocking every external host and reading what still 404ed.
+
+       1. loader.paths['mathjax-fira']
           The font's extended glyph ranges live in 24 files under
           svg/dynamic/ and load on first use. Unset, the loader asks
           jsdelivr for them and every expression using one fails: with all
           hosts blocked the probe gave 0 of 6 typeset and
           "Error: dynamic file 'double-struck' failed to load" [measured].
-          \E is \operatorname{\mathbb{E}}, so this deck hits it on slide
-          one of any regression example. Pointed at mathjax/, all 24 are
-          local. Two of them loaded for the six constructs probed under
-          STIX (double-struck, calligraphic); all 24 are vendored because a
+          \E is \operatorname{\mathbb{E}}, so a deck hits it on slide one
+          of any regression example. All 24 are vendored, because a
           lecture may reach any of them and a missing one is a broken
           slide with no network.
 
@@ -477,15 +454,13 @@
 
        3. options.worker.path and .maps
           MathJax 4 starts a speech-rule worker at startup and asks it for
-          `sre/speech-worker.js` and four JSON map files, and it does this
-          whether or not speech is enabled: setting enableEnrichment,
-          enableSpeech, enableBraille and enableExplorer to false leaves
-          the worker running [measured]. Left alone the worker throws, and
-          _verify/verify-ojs.mjs counts a page error as a failure. Those
-          five files are vendored (1.25 MB of the tree) and the paths point
-          at them. The a11y switches below stay off regardless: a deck
-          that reads its own equations aloud is not wanted here, and the
-          remaining 12 language maps are 3.0 MB that nothing asks for.
+          `sre/speech-worker.js` and four JSON map files, whether or not
+          speech is enabled: setting enableEnrichment, enableSpeech,
+          enableBraille and enableExplorer to false leaves the worker
+          running [measured]. Left alone the worker throws a page error.
+          Those five files are vendored (1.25 MB of the tree) and the
+          paths point at them. The remaining 12 language maps, 3.0 MB,
+          are not: nothing asks for them.
 
        4. Absolute URLs built from document.baseURI, not root-relative
           paths. `"/mathjax"` works when the deck is served from a domain
@@ -496,40 +471,25 @@
 
        WHAT IT COSTS
 
-           MathJax 3.2.2, TeX font      2,275,113 bytes    1 file
-           MathJax 4.1.3, STIX Two      5,541,651 bytes   73 files
-           MathJax 4.1.3, Fira Math     5,003,509 bytes   72 files
+       5,003,509 bytes in 72 files, all served from the deck's own
+       directory. tex-mml-svg-mathjax-fira.js and svg/dynamic/ are npm
+       @mathjax/mathjax-fira-font@4.1.3 unmodified.
 
-       All of it is served from the deck's own directory. The font files
-       are npm @mathjax/mathjax-fira-font@4.1.3 unmodified:
-       tex-mml-svg-mathjax-fira.js and svg/dynamic/. The STIX tree they
-       replaced was byte-identical to @mathjax/mathjax-stix2-font@4.1.3, so
-       going back is the same copy from that package. To go back to MathJax
-       3, the one file to restore is mathjax/tex-svg-full.js from 3.2.2
-       and the swap below reverts to a single URL with no `loader`, no
-       `worker`, and no font question.
+       VERIFIED [all external hosts blocked, headless Chrome over the
+       DevTools socket, gallery, round 161]: 24 expressions typeset, 0
+       mjx-merror elements, 0 external requests, 0 page errors. Under STIX
+       in round 28, the six hard constructs (\argmin, \E, pmatrix,
+       \boxed, \bm with \textcolor, and recipe 7's array with \rlap and
+       \hphantom) typeset 6 of 6.
 
-       VERIFIED, UNDER STIX [all external hosts aborted, Chromium via
-       Playwright]
-           6 of 6 constructs typeset: \argmin, \E, pmatrix, \boxed,
-           \bm + \textcolor, and recipe 7's array + \rlap + \hphantom
-           0 external requests, 0 page errors, 0 mjx-merror elements
-       Not rerun for Fira: playwright is not installed here. The settings
-       are font-independent apart from the path key, and the Fira bundle
-       names one CDN host, the same default loader path the STIX bundle
-       named.
-
-       FALLBACK
-
-       mathjax/ sits at the project root, so `quarto update` of the extension
-       brings a course this file and not the Fira files. Pointed only at
-       the Fira bundle, such a course would 404 it and show raw TeX on
-       every equation. So the script tag's `error` event loads
-       tex-mml-svg-mathjax-stix2.js instead. A failed script never runs,
-       so window.MathJax is still the configuration object when the second
-       one reads it. A course moves to Fira by copying the template's
-       mathjax/ over its own, and needs no further edit.
-
+       NO FALLBACK. Until round 161 a failed load of the Fira bundle fell
+       back to tex-mml-svg-mathjax-stix2.js, for a course whose mathjax/
+       predated the font change. All three mathjax/ trees (the template,
+       MGMT 4100, MGMT 6460) now carry only the Fira bundle, so the
+       fallback could never load anything. mathjax/ sits at the project
+       root, so `quarto update` brings a course this file and not the
+       tree; a course that somehow lacks the Fira bundle shows raw TeX on
+       its first equation, which is the loud failure wanted here.
 
        TIMING, AND THE ONE PIECE OF SLEIGHT OF HAND
 
@@ -553,9 +513,10 @@
        This is the least robust thing in the project and it is deliberate.
        It fails LOUDLY rather than silently: if Reveal renames the global,
        or Quarto stops listing it, no math renders at all and the first
-       slide with an equation shows raw TeX. The verification script
-       checks for typeset output, which is what turns that into a caught
-       regression rather than a surprise in a lecture hall.
+       slide with an equation shows raw TeX. check-layout.py counts the
+       typeset expressions and waits on window.__mathjaxDone, which is
+       what turns that into a caught regression rather than a surprise in
+       a lecture hall.
 
        WHEN QUARTO FIXES 4493, delete this file's plugin swap and set
        `html-math-method` to whatever the supported key turns out to be.
@@ -571,8 +532,6 @@
     // reason 4 in the header.
     var MATHJAX_DIR = new URL("mathjax", document.baseURI).href;
     var MATHJAX_URL = MATHJAX_DIR + "/tex-mml-svg-mathjax-fira.js";
-    // FALLBACK in the header: a course updated before its mathjax/ was.
-    var MATHJAX_FALLBACK_URL = MATHJAX_DIR + "/tex-mml-svg-mathjax-stix2.js";
 
     // Modelled on Reveal's own plugin/math/mathjax3.js rather than wrapping
     // it: that one reads its options from `deck.getConfig().mathjax3`, a key
@@ -585,9 +544,8 @@
 
         window.MathJax = {
           loader: {
-            // Reason 1: the font's dynamic glyph-range files. Both keys,
-            // because the fallback bundle asks for its own.
-            paths: { "mathjax-fira": MATHJAX_DIR, "mathjax-stix2": MATHJAX_DIR }
+            // Reason 1: the font's dynamic glyph-range files.
+            paths: { "mathjax-fira": MATHJAX_DIR }
           },
           tex: {
             // Pandoc's mathjax writer emits \( \) and \[ \]. Dollar signs
@@ -674,13 +632,6 @@
         s.id = "MathJax-script";
         s.async = true;
         s.src = MATHJAX_URL;
-        s.onerror = function () {
-          var f = document.createElement("script");
-          f.async = true;
-          f.src = MATHJAX_FALLBACK_URL;
-          s.replaceWith(f);
-          f.id = "MathJax-script";
-        };
         document.head.appendChild(s);
       }
     };
@@ -708,8 +659,8 @@
   </script>
   <!-- ============================================================
        ojs-local.html
-       Loaded through `include-in-header` in _quarto.yml, alongside
-       mathjax-setup.html.
+       Loaded through `include-in-header` in the extension's
+       _extension.yml, alongside mathjax-setup.html.
 
        WHAT THIS DOES
 
@@ -720,10 +671,10 @@
        WHY IT IS NEEDED
 
        Quarto vendors the OJS RUNTIME locally
-       (_files/libs/quarto-ojs/quarto-ojs-runtime.js, 892,128 bytes) and
-       stops there. Plot and Inputs are not in it. An OJS cell naming
-       `Plot` sends the runtime's require shim to a CDN at page load
-       [measured, all external hosts blocked]:
+       (_files/libs/quarto-ojs/quarto-ojs-runtime.js) and stops there.
+       Plot and Inputs are not in it. An OJS cell naming `Plot` sends the
+       runtime's require shim to a CDN at page load [measured with Quarto
+       1.7.32, all external hosts blocked]:
 
            https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.11/dist/plot.umd.min.js
            https://cdn.jsdelivr.net/npm/@observablehq/inputs@0.10.6/dist/inputs.min.js
@@ -735,17 +686,31 @@
        vendoring the two visible libraries alone still leaves two runtime
        fetches. All four are shipped:
 
-           d3.min.js           279,633   d3 7.8.5, BSD-3-Clause
-           plot.umd.min.js     195,660   @observablehq/plot 0.6.11, ISC
+           d3.min.js           280,622   d3 7.9.2, BSD-3-Clause
+           plot.umd.min.js     211,860   @observablehq/plot 0.6.19, ISC
            inputs.min.js        26,764   @observablehq/inputs 0.10.6, ISC
            htl.min.js            6,779   htl 0.3.1, ISC
                                -------
-                               508,836
+                               526,025
 
-       Licences sit beside them as LICENSE-*. Pinned versions: they are
-       the versions Quarto 1.7.32's runtime asks jsdelivr for, so the
-       deck behaves the same online and offline. Re-pin by reading the
-       jsdelivr URLs out of a rendered page and matching them.
+       Licences sit beside them as LICENSE-*.
+
+       VERSIONS. Until round 160 these were the versions Quarto 1.7.32's
+       runtime asked jsdelivr for. That match buys nothing in a deck that
+       carries the six shared OJS cells, which every recipe needs anyway:
+       those cells resolve the names to these globals, so the runtime
+       never fetches its own. Plot and d3 moved to their current releases
+       in round 160 (0.6.11 to 0.6.19, 7.8.5 to 7.9.2); the gallery's nine
+       recipes drew the same mark counts and every control still
+       recomputed, with all external hosts blocked. Inputs and htl stay:
+       Inputs 1.0.1 requires htl 1.0, and htl 1.0 ships only as an ES
+       module, with no browser-global build to load from a <script> tag.
+       Moving them means a bundler, which this project does not carry.
+
+       To re-vendor: take dist/*.umd.min.js (or dist/*.min.js) and LICENSE
+       from the package tarball on registry.npmjs.org, check that its UMD
+       header still reads its dependencies off globals, and run the OJS
+       check described in the README.
 
        ORDER MATTERS
 
@@ -757,11 +722,11 @@
        THE OTHER HALF
 
        A global named `Plot` is not what an OJS cell resolves. The OJS
-       runtime looks the name up in its own module scope first. Four
-       one-line OJS cells shadow the builtins and close that gap; they sit
-       on the first slide of plot-recipes.qmd, with the measurement and the
-       reason they are copied into a deck rather than included. Copy them
-       into any new deck that draws plots. Both halves are needed.
+       runtime looks the name up in its own module scope first. Shared OJS
+       cells shadow the builtins and close that gap; they sit on the
+       gallery's "How These Fit Together" slide, with the measurement and
+       the reason they are copied into a deck rather than included. Copy
+       all six into any new deck that draws plots. Both halves are needed.
        ============================================================ -->
 
   <script src="ojs-libs/d3.min.js"></script>
@@ -878,7 +843,6 @@ Sebastian Souyris
 <li>A model with 50 variables and 50 constraints has up to <span class="math inline">\(\binom{100}{50} \approx 10^{29}\)</span> candidate corners</li>
 </ul>
 <div class="fragment">
-<div title="The simplex method (Dantzig, 1947)">
 <div class="callout callout-important no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -886,7 +850,6 @@ Sebastian Souyris
 </div>
 <div class="callout-content">
 <p>Visit corners in a smart order, uphill only, and stop with a proof that no corner is better.</p>
-</div>
 </div>
 </div>
 </div>
@@ -907,7 +870,6 @@ Sebastian Souyris
 </section>
 <section id="convex-sets" class="slide level2">
 <h2>Convex Sets</h2>
-<div title="Convex set">
 <div class="callout callout-note no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -915,7 +877,6 @@ Sebastian Souyris
 </div>
 <div class="callout-content">
 <p>A set <span class="math inline">\(S\)</span> is <span class="alert">convex</span> if the segment between any two of its points stays in <span class="math inline">\(S\)</span>: for <span class="math inline">\(\mathbf{u}, \mathbf{v} \in S\)</span> and <span class="math inline">\(0 \le \lambda \le 1\)</span>, <span class="math inline">\(\;\lambda \mathbf{u} + (1 - \lambda)\mathbf{v} \in S\)</span>.</p>
-</div>
 </div>
 </div>
 </div>
@@ -956,7 +917,6 @@ Sebastian Souyris
 <li><strong>Test.</strong> Is an adjacent vertex better?</li>
 <li><strong>Move</strong> along that edge. Repeat</li>
 </ol>
-<div title="Optimality of a vertex">
 <div class="callout callout-important no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -964,7 +924,6 @@ Sebastian Souyris
 </div>
 <div class="callout-content">
 <p>The region is convex and <span class="math inline">\(Z\)</span> is linear. A vertex with no better neighbor beats every feasible point.</p>
-</div>
 </div>
 </div>
 </div>
@@ -992,7 +951,6 @@ Sebastian Souyris
 <h2>Standard Form</h2>
 <div class="columns">
 <div class="column" style="width:38%;">
-<div title="Canonical form">
 <div class="callout callout-note no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1011,9 +969,7 @@ x_1, x_2 &amp;\ge 0
 </div>
 </div>
 </div>
-</div>
 </div><div class="column" style="width:58%;">
-<div title="Standard form">
 <div class="callout callout-note no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1029,7 +985,6 @@ x_1, x_2 &amp;\ge 0
 &amp;&amp; \rlap{x_1, \dots, x_5 \ge 0} &amp; &amp; &amp; &amp; &amp; &amp; &amp; &amp; &amp;
 \end{alignat*}
 \]</span></p>
-</div>
 </div>
 </div>
 </div>
@@ -1093,7 +1048,6 @@ x_1, x_2 &amp;\ge 0
 </section>
 <section id="basic-feasible-solutions" class="slide level2">
 <h2>Basic Feasible Solutions</h2>
-<div title="Basic feasible solution (BFS)">
 <div class="callout callout-note no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1101,7 +1055,6 @@ x_1, x_2 &amp;\ge 0
 </div>
 <div class="callout-content">
 <p>A basic solution with every variable <span class="math inline">\(\ge 0\)</span>. Each BFS is a <span class="alert">vertex</span>. Adjacent vertices differ by one swap: one variable <strong>in</strong>, one <strong>out</strong>.</p>
-</div>
 </div>
 </div>
 </div>
@@ -1184,7 +1137,6 @@ Z = 0 + \textcolor{#D6001C}{3}x_1 + \textcolor{#D6001C}{5}x_2
 <li>Either one improves <span class="math inline">\(Z\)</span>, so <span class="math inline">\((0, 0)\)</span> is not optimal</li>
 </ul>
 <div class="fragment">
-<div title="Entering rule">
 <div class="callout callout-important no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1192,7 +1144,6 @@ Z = 0 + \textcolor{#D6001C}{3}x_1 + \textcolor{#D6001C}{5}x_2
 </div>
 <div class="callout-content">
 <p>The <span class="alert">entering variable</span> has the <strong>largest positive reduced cost</strong>: <span class="math inline">\(x_2\)</span>.</p>
-</div>
 </div>
 </div>
 </div>
@@ -1228,7 +1179,6 @@ Z = 0 + \textcolor{#D6001C}{3}x_1 + \textcolor{#D6001C}{5}x_2
 </tr>
 </tbody>
 </table>
-<div title="Leaving rule">
 <div class="callout callout-important no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1236,7 +1186,6 @@ Z = 0 + \textcolor{#D6001C}{3}x_1 + \textcolor{#D6001C}{5}x_2
 </div>
 <div class="callout-content">
 <p><span class="math inline">\(x_4\)</span> hits zero first: Plant 2 runs out of hours at <span class="math inline">\(x_2 = 6\)</span>. The first resource to run out ends the step: its slack is the <span class="alert">leaving variable</span>.</p>
-</div>
 </div>
 </div>
 </div>
@@ -1288,7 +1237,6 @@ x_5 &amp;= 6 - 3x_1 + x_4
 </div>
 </div>
 </div></div>
-<div title="Leaving variable">
 <div class="callout callout-important no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1296,7 +1244,6 @@ x_5 &amp;= 6 - 3x_1 + x_4
 </div>
 <div class="callout-content">
 <p><span class="math inline">\(x_5\)</span> leaves: Plant 3’s 6 idle hours allow 2 batches of doors.</p>
-</div>
 </div>
 </div>
 </div>
@@ -1338,7 +1285,6 @@ x_1 &amp;= 2 + \tfrac{1}{3}x_4 - \tfrac{1}{3}x_5
 </div>
 </div></div>
 <div class="fragment">
-<div title="Optimality test">
 <div class="callout callout-important no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1346,7 +1292,6 @@ x_1 &amp;= 2 + \tfrac{1}{3}x_4 - \tfrac{1}{3}x_5
 </div>
 <div class="callout-content">
 <p>Stop when every reduced cost is <span class="math inline">\(\le 0\)</span>. Here the only moves left idle Plant 2 or Plant 3 hours, and each lowers <span class="math inline">\(Z\)</span>.</p>
-</div>
 </div>
 </div>
 </div>
@@ -1623,7 +1568,6 @@ x_1 &amp;= 2 + \tfrac{1}{3}x_4 - \tfrac{1}{3}x_5
 </section>
 <section id="summary-of-the-simplex-method" class="slide level2">
 <h2>Summary of the Simplex Method</h2>
-<div title="The simplex method">
 <div class="callout callout-note no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1637,7 +1581,6 @@ x_1 &amp;= 2 + \tfrac{1}{3}x_4 - \tfrac{1}{3}x_5
 <li><strong>Leave.</strong> The minimum ratio test, over the <strong>positive</strong> entries of the pivot column, picks the pivot row</li>
 <li><strong>Pivot.</strong> Make the pivot number 1 and the rest of its column 0, row (0) included. Go to step 2</li>
 </ol>
-</div>
 </div>
 </div>
 </div>
@@ -1850,7 +1793,6 @@ x_1 &amp;= 2 + \tfrac{1}{3}x_4 - \tfrac{1}{3}x_5
 </section>
 <section id="special-cases-cycling" class="slide level2">
 <h2>Special Cases: Cycling</h2>
-<div title="Cycling">
 <div class="callout callout-caution no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1858,7 +1800,6 @@ x_1 &amp;= 2 + \tfrac{1}{3}x_4 - \tfrac{1}{3}x_5
 </div>
 <div class="callout-content">
 <p>Degenerate pivots can, in theory, return to a basis already visited and cycle forever. Choosing the lowest index among tied candidates (Bland’s rule) prevents it.</p>
-</div>
 </div>
 </div>
 </div>
@@ -1884,7 +1825,6 @@ x_1 &amp;= 2 + \tfrac{1}{3}x_4 - \tfrac{1}{3}x_5
 </section>
 <section id="practice-run-the-simplex-method" class="slide level2">
 <h2>Practice: Run the Simplex Method</h2>
-<div title="Practice Problem">
 <div class="callout callout-tip no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1903,11 +1843,9 @@ x_1 + x_2 \le 4, \quad 2x_1 + x_2 \le 6, \quad x_1, x_2 \ge 0
 </div>
 </div>
 </div>
-</div>
 </section>
 <section id="check-run-the-simplex-method" class="slide level2">
 <h2>Check: Run the Simplex Method</h2>
-<div title="Check">
 <div class="callout callout-caution no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1917,7 +1855,6 @@ x_1 + x_2 \le 4, \quad 2x_1 + x_2 \le 6, \quad x_1, x_2 \ge 0
 <ol start="2" type="a">
 <li><span class="math inline">\(x_1\)</span> in, <span class="math inline">\(x_4\)</span> out: <span class="math inline">\((3, 0)\)</span>, <span class="math inline">\(Z = 12\)</span>. Then <span class="math inline">\(x_2\)</span> in, <span class="math inline">\(x_3\)</span> out: <span class="math inline">\((2, 2)\)</span>, <span class="math inline">\(Z = 14\)</span>. (c) Final <span class="math inline">\(Z\)</span> row: <span class="math inline">\(Z = 14 - 2x_3 - x_4\)</span>, so <span class="math inline">\(-2\)</span> and <span class="math inline">\(-1\)</span>. In the tableau, row (0) reads <span class="math inline">\(Z + 2x_3 + x_4 = 14\)</span>.</li>
 </ol>
-</div>
 </div>
 </div>
 </div>
@@ -1990,7 +1927,6 @@ x_1 + x_2 \le 4, \quad 2x_1 + x_2 \le 6, \quad x_1, x_2 \ge 0
 </tbody>
 </table>
 <div class="fragment">
-<div title="A proof of optimality">
 <div class="callout callout-important no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1998,7 +1934,6 @@ x_1 + x_2 \le 4, \quad 2x_1 + x_2 \le 6, \quad x_1, x_2 \ge 0
 </div>
 <div class="callout-content">
 <p>The third bound equals the profit of <span class="math inline">\((2, 6)\)</span>. No plan beats 36, so <span class="math inline">\((2, 6)\)</span> is optimal, and no simplex run was needed to prove it.</p>
-</div>
 </div>
 </div>
 </div>
@@ -2028,7 +1963,6 @@ x_1 + x_2 \le 4, \quad 2x_1 + x_2 \le 6, \quad x_1, x_2 \ge 0
 <li>Then <span class="math inline">\(Z \le W = 4y_1 + 12y_2 + 18y_3\)</span></li>
 </ul>
 <div class="fragment">
-<div title="The dual">
 <div class="callout callout-note no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2040,13 +1974,11 @@ x_1 + x_2 \le 4, \quad 2x_1 + x_2 \le 6, \quad x_1, x_2 \ge 0
 </div>
 </div>
 </div>
-</div>
 </section>
 <section id="wyndor-primal-and-dual" class="slide level2">
 <h2>Wyndor: Primal and Dual</h2>
 <div class="columns">
 <div class="column" style="width:48%;">
-<div title="Primal (lecture 01)">
 <div class="callout callout-note no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2065,9 +1997,7 @@ x_1, x_2 &amp;\ge 0
 </div>
 </div>
 </div>
-</div>
 </div><div class="column" style="width:48%;">
-<div title="Dual">
 <div class="callout callout-note no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2082,7 +2012,6 @@ x_1, x_2 &amp;\ge 0
 y_1, y_2, y_3 &amp;\ge 0
 \end{aligned}
 \]</span></p>
-</div>
 </div>
 </div>
 </div>
@@ -2101,7 +2030,6 @@ y_1, y_2, y_3 &amp;\ge 0
 <h2>The Pair in Canonical Form</h2>
 <div class="columns">
 <div class="column" style="width:48%;">
-<div title="Primal">
 <div class="callout callout-note no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2118,9 +2046,7 @@ x_j &amp;\ge 0, \quad j = 1, \dots, n
 </div>
 </div>
 </div>
-</div>
 </div><div class="column" style="width:48%;">
-<div title="Dual">
 <div class="callout callout-note no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2137,9 +2063,7 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 </div>
 </div>
 </div>
-</div>
 </div></div>
-<div title="Building the dual">
 <div class="callout callout-important no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2150,13 +2074,11 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 </div>
 </div>
 </div>
-</div>
 </section>
 <section id="matrix-form" class="slide level2">
 <h2>Matrix Form</h2>
 <div class="columns v-center">
 <div class="column" style="width:46%;">
-<div title="Wyndor data">
 <div class="callout callout-note no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2177,9 +2099,7 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 </div>
 </div>
 </div>
-</div>
 </div><div class="column" style="width:50%;">
-<div title="Primal">
 <div class="callout callout-note no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2193,8 +2113,6 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 </div>
 </div>
 </div>
-</div>
-<div title="Dual">
 <div class="callout callout-note no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2205,7 +2123,6 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 \min~ W = \mathbf{yb} \quad \text{s.t.} \quad
 \mathbf{yA} \ge \mathbf{c}, \;\; \mathbf{y} \ge \mathbf{0}
 \]</span></p>
-</div>
 </div>
 </div>
 </div>
@@ -2223,7 +2140,6 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 <li><strong>Competitor’s goal.</strong> Pay as little as possible: <span class="math inline">\(\min W = 4y_1 + 12y_2 + 18y_3\)</span></li>
 </ul>
 <div class="fragment">
-<div title="Interpretation">
 <div class="callout callout-important no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2231,7 +2147,6 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 </div>
 <div class="callout-content">
 <p>The lowest acceptable offer is <span class="math inline">\(W^* = 36 = Z^*\)</span>: renting out the plants and producing are worth the same. <span class="math inline">\(y^* = (0, 1.5, 1)\)</span> is what an hour is worth at each plant.</p>
-</div>
 </div>
 </div>
 </div>
@@ -2252,7 +2167,6 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 </section>
 <section id="practice-the-dual-of-the-practice-problem" class="slide level2">
 <h2>Practice: The Dual of the Practice Problem</h2>
-<div title="Practice Problem">
 <div class="callout callout-tip no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2268,9 +2182,7 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 </div>
 </div>
 </div>
-</div>
 <div class="fragment">
-<div title="Check">
 <div class="callout callout-caution no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2284,7 +2196,6 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 </div>
 </div>
 </div>
-</div>
 </section></section>
 <section>
 <section id="weak-and-strong-duality" class="title-slide slide level1 center">
@@ -2293,7 +2204,6 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 </section>
 <section id="weak-duality" class="slide level2">
 <h2>Weak Duality</h2>
-<div title="Weak duality property">
 <div class="callout callout-note no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2301,7 +2211,6 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 </div>
 <div class="callout-content">
 <p>If <span class="math inline">\(\mathbf{x}\)</span> is feasible for the primal and <span class="math inline">\(\mathbf{y}\)</span> is feasible for the dual, then <span class="math inline">\(\mathbf{cx} \le \mathbf{yb}\)</span>.</p>
-</div>
 </div>
 </div>
 </div>
@@ -2313,7 +2222,6 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 \]</span></p>
 </div>
 <div class="fragment">
-<div title="Why it is useful">
 <div class="callout callout-important no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2321,7 +2229,6 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 </div>
 <div class="callout-content">
 <p>Any dual feasible <span class="math inline">\(\mathbf{y}\)</span> is an <span class="alert">upper bound</span> on the best profit, and any feasible <span class="math inline">\(\mathbf{x}\)</span> is a lower bound on the least rent. The three bounds for Wyndor were this argument with numbers.</p>
-</div>
 </div>
 </div>
 </div>
@@ -2340,7 +2247,6 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 </section>
 <section id="strong-duality" class="slide level2">
 <h2>Strong Duality</h2>
-<div title="Strong duality property">
 <div class="callout callout-note no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2351,14 +2257,12 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 </div>
 </div>
 </div>
-</div>
 <ul>
 <li>Weak duality says the best bound is at least <span class="math inline">\(Z^*\)</span></li>
 <li>Strong duality says some bound reaches <span class="math inline">\(Z^*\)</span> exactly: there is no gap</li>
 <li>The proof comes at the end of this part: simplex builds <span class="math inline">\(\mathbf{y}^*\)</span></li>
 </ul>
 <div class="fragment">
-<div title="A certificate of optimality">
 <div class="callout callout-important no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2370,11 +2274,9 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 </div>
 </div>
 </div>
-</div>
 </section>
 <section id="practice-check-a-proposed-plan" class="slide level2">
 <h2>Practice: Check a Proposed Plan</h2>
-<div title="Practice Problem">
 <div class="callout callout-tip no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2390,9 +2292,7 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 </div>
 </div>
 </div>
-</div>
 <div class="fragment">
-<div title="Check">
 <div class="callout callout-caution no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2402,7 +2302,6 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 <ol type="a">
 <li><span class="math inline">\(2 \le 4\)</span>, <span class="math inline">\(12 \le 12\)</span>, <span class="math inline">\(18 \le 18\)</span>. (b) <span class="math inline">\(0 + 3 = 3 \ge 3\)</span> and <span class="math inline">\(3 + 2 = 5 \ge 5\)</span>. (c) <span class="math inline">\(Z = W = 36\)</span>, so both are optimal.</li>
 </ol>
-</div>
 </div>
 </div>
 </div>
@@ -2484,7 +2383,6 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 </tr>
 </tbody>
 </table>
-<div title="Symmetry property">
 <div class="callout callout-important no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2492,7 +2390,6 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 </div>
 <div class="callout-content">
 <p>The dual of the dual is the primal. Every relationship between a primal and its dual holds in both directions; which one is called “primal” is a label.</p>
-</div>
 </div>
 </div>
 </div>
@@ -2519,7 +2416,6 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 <p><span class="math display">\[
 \mathbf{cx} \;=\; \mathbf{yb} \;-\; \sum_i y_i\, s_i \;+\; \sum_j \bar c_j\, x_j
 \]</span></p>
-<div title="The duality gap">
 <div class="callout callout-important no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2530,11 +2426,9 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 </div>
 </div>
 </div>
-</div>
 </section>
 <section id="complementary-slackness-1" class="slide level2">
 <h2>Complementary Slackness</h2>
-<div title="Complementary slackness property">
 <div class="callout callout-note no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2544,7 +2438,6 @@ y_i &amp;\ge 0, \quad i = 1, \dots, m
 <p>A feasible <span class="math inline">\(\mathbf{x}\)</span> and a feasible <span class="math inline">\(\mathbf{y}\)</span> are both optimal if and only if, for every <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>, <span class="math display">\[
 y_i\, s_i = 0 \qquad \text{and} \qquad \bar c_j\, x_j = 0.
 \]</span></p>
-</div>
 </div>
 </div>
 </div>
@@ -2615,7 +2508,6 @@ y_i\, s_i = 0 \qquad \text{and} \qquad \bar c_j\, x_j = 0.
 <li>Windows are made: <span class="math inline">\(\;2y_2 + 2y_3 = 5 \;\Rightarrow\; y_2 = 1.5\)</span></li>
 </ol>
 <div class="fragment">
-<div title="Why this works">
 <div class="callout callout-important no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2627,11 +2519,9 @@ y_i\, s_i = 0 \qquad \text{and} \qquad \bar c_j\, x_j = 0.
 </div>
 </div>
 </div>
-</div>
 </section>
 <section id="practice-prices-from-a-plan" class="slide level2">
 <h2>Practice: Prices from a Plan</h2>
-<div title="Practice Problem">
 <div class="callout callout-tip no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2644,7 +2534,6 @@ y_i\, s_i = 0 \qquad \text{and} \qquad \bar c_j\, x_j = 0.
 <li>Use complementary slackness to find <span class="math inline">\(\mathbf{y}^*\)</span>.</li>
 <li>Compare with the reduced costs of <span class="math inline">\(x_3, x_4\)</span> you recorded in Part I.</li>
 </ol>
-</div>
 </div>
 </div>
 </div>
@@ -2790,7 +2679,6 @@ Z &amp;= 36 \phantom{{}- 0x_3} - 1.5x_4 - 1x_5 \\
 </tr>
 </tbody>
 </table>
-<div title="Optimality and dual feasibility">
 <div class="callout callout-important no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2798,7 +2686,6 @@ Z &amp;= 36 \phantom{{}- 0x_3} - 1.5x_4 - 1x_5 \\
 </div>
 <div class="callout-content">
 <p>Every <span class="math inline">\(Z\)</span>-row coefficient is <span class="math inline">\(\le 0\)</span> <strong>if and only if</strong> the prices <span class="math inline">\(\mathbf{y}\)</span> are dual feasible. The simplex optimality test is a dual feasibility test.</p>
-</div>
 </div>
 </div>
 </div>
@@ -2858,7 +2745,6 @@ Z &amp;= 36 \phantom{{}- 0x_3} - 1.5x_4 - 1x_5 \\
 </ol>
 </div></div>
 <div class="fragment">
-<div title="Primal simplex, in one line">
 <div class="callout callout-important no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2866,7 +2752,6 @@ Z &amp;= 36 \phantom{{}- 0x_3} - 1.5x_4 - 1x_5 \\
 </div>
 <div class="callout-content">
 <p>Keep the plan feasible and the gap at zero; move until the prices become feasible. Part III runs the mirror image: the dual simplex method.</p>
-</div>
 </div>
 </div>
 </div>
@@ -2883,7 +2768,6 @@ Z &amp;= 36 \phantom{{}- 0x_3} - 1.5x_4 - 1x_5 \\
 </section>
 <section id="wyndors-shadow-prices" class="slide level2">
 <h2>Wyndor’s Shadow Prices</h2>
-<div title="Shadow price">
 <div class="callout callout-note no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2891,7 +2775,6 @@ Z &amp;= 36 \phantom{{}- 0x_3} - 1.5x_4 - 1x_5 \\
 </div>
 <div class="callout-content">
 <p>The <span class="alert">shadow price</span> of resource <span class="math inline">\(i\)</span> is the rate at which <span class="math inline">\(Z^*\)</span> changes with <span class="math inline">\(b_i\)</span>. It equals the optimal dual value <span class="math inline">\(y_i^*\)</span>.</p>
-</div>
 </div>
 </div>
 </div>
@@ -3253,7 +3136,6 @@ Z &amp;= 36 \phantom{{}- 0x_3} - 1.5x_4 - 1x_5 \\
 </section>
 <section id="dual-prices-in-excel-solver" class="slide level2">
 <h2>Dual Prices in Excel Solver</h2>
-<div title="Excel Solver">
 <div class="callout callout-caution no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -3261,7 +3143,6 @@ Z &amp;= 36 \phantom{{}- 0x_3} - 1.5x_4 - 1x_5 \\
 </div>
 <div class="callout-content">
 <p>Ask for the <strong>Sensitivity Report</strong>. <em>Shadow Price</em> is <span class="math inline">\(y_i^*\)</span> and <em>Reduced Cost</em> is <span class="math inline">\(\bar c_j\)</span>, with the same signs as Gurobi. The <em>Allowable Increase</em> and <em>Decrease</em> columns give the same ranges.</p>
-</div>
 </div>
 </div>
 </div>
@@ -3311,7 +3192,6 @@ Z &amp;= 36 \phantom{{}- 0x_3} - 1.5x_4 - 1x_5 \\
 </tbody>
 </table>
 <div class="fragment">
-<div title="Inside and outside the range">
 <div class="callout callout-important no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -3319,7 +3199,6 @@ Z &amp;= 36 \phantom{{}- 0x_3} - 1.5x_4 - 1x_5 \\
 </div>
 <div class="callout-content">
 <p>Inside, the plan stays and <span class="math inline">\(Z^*\)</span> moves by <span class="math inline">\(x_j^*\)</span> per unit of <span class="math inline">\(c_j\)</span>; the shadow prices do change. Past <span class="math inline">\(c_1 = 7.5\)</span> the optimum moves to <span class="math inline">\((4, 3)\)</span>.</p>
-</div>
 </div>
 </div>
 </div>
@@ -3346,7 +3225,6 @@ Z &amp;= 36 \phantom{{}- 0x_3} - 1.5x_4 - 1x_5 \\
 <p><strong>Reduced cost.</strong> <span class="math inline">\(\;\bar c_{\text{new}} = 4 - 3.5 = 0.5 &gt; 0\)</span>: the new dual constraint <span class="math inline">\(y_2 + 2y_3 \ge 4\)</span> is <span class="alert">violated</span>.</p>
 </div>
 <div class="fragment">
-<div title="Interpretation">
 <div class="callout callout-important no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -3354,7 +3232,6 @@ Z &amp;= 36 \phantom{{}- 0x_3} - 1.5x_4 - 1x_5 \\
 </div>
 <div class="callout-content">
 <p>At current shadow prices its hours cost $3,500 and it earns $4,000, so <span class="math inline">\((2, 6)\)</span> is no longer optimal. Re-solving gives <span class="math inline">\(Z^* = 39\)</span> with <span class="math inline">\((x_1, x_2, x_{\text{new}}) = (0, 3, 6)\)</span>.</p>
-</div>
 </div>
 </div>
 </div>
@@ -3375,7 +3252,6 @@ Z &amp;= 36 \phantom{{}- 0x_3} - 1.5x_4 - 1x_5 \\
 </section>
 <section id="practice-price-out-product-4" class="slide level2">
 <h2>Practice: Price Out Product 4</h2>
-<div title="Practice Problem">
 <div class="callout callout-tip no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -3391,9 +3267,7 @@ Z &amp;= 36 \phantom{{}- 0x_3} - 1.5x_4 - 1x_5 \\
 </div>
 </div>
 </div>
-</div>
 <div class="fragment">
-<div title="Check">
 <div class="callout callout-caution no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -3403,7 +3277,6 @@ Z &amp;= 36 \phantom{{}- 0x_3} - 1.5x_4 - 1x_5 \\
 <ol type="a">
 <li><span class="math inline">\(y_1 + y_2 + 3y_3 \ge c_4\)</span>. (b) The hours are worth <span class="math inline">\(0 + 1.5 + 3 = 4.5\)</span>. At $4,000, <span class="math inline">\(\bar c_4 = -0.5\)</span>: no. At $6,000, <span class="math inline">\(\bar c_4 = 1.5\)</span>: yes. (c) Anything above $4,500.</li>
 </ol>
-</div>
 </div>
 </div>
 </div>
@@ -3472,7 +3345,6 @@ x_6 &amp;= \textcolor{#D6001C}{-1} + \tfrac{1}{6}x_4 + \tfrac{1}{3}x_5
 </section>
 <section id="the-dual-simplex-pivot" class="slide level2">
 <h2>The Dual Simplex Pivot</h2>
-<div title="Dual simplex rules">
 <div class="callout callout-note no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -3484,7 +3356,6 @@ x_6 &amp;= \textcolor{#D6001C}{-1} + \tfrac{1}{6}x_4 + \tfrac{1}{3}x_5
 <li><strong>Enter.</strong> Among the nonbasic variables that raise <span class="math inline">\(x_6\)</span>, the one whose reduced cost is used up first: the smallest <span class="math inline">\(|\bar c_j| / \text{rate}\)</span></li>
 <li><strong>Pivot</strong> as usual. Stop when every basic variable is <span class="math inline">\(\ge 0\)</span></li>
 </ol>
-</div>
 </div>
 </div>
 </div>
@@ -3554,7 +3425,6 @@ x_5 &amp;= 3 - 0.5x_4 + 3x_6
 <li>New prices <span class="math inline">\(\mathbf{y} = (0, 1, 0, 3)\)</span></li>
 </ul>
 </div></div>
-<div title="Interpretation">
 <div class="callout callout-important no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -3562,7 +3432,6 @@ x_5 &amp;= 3 - 0.5x_4 + 3x_6
 </div>
 <div class="callout-content">
 <p>Assembly is now the bottleneck: one more assembly batch is worth $3,000, and Plant 3, with 3 idle hours, drops to $0.</p>
-</div>
 </div>
 </div>
 </div>
@@ -3773,7 +3642,6 @@ x_5 &amp;= 3 - 0.5x_4 + 3x_6
 </section>
 <section id="where-solvers-use-the-dual-simplex" class="slide level2">
 <h2>Where Solvers Use the Dual Simplex</h2>
-<div title="Where solvers use it">
 <div class="callout callout-important no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -3784,11 +3652,9 @@ x_5 &amp;= 3 - 0.5x_4 + 3x_6
 </div>
 </div>
 </div>
-</div>
 </section>
 <section id="practice-a-cap-on-windows" class="slide level2">
 <h2>Practice: A Cap on Windows</h2>
-<div title="Practice Problem">
 <div class="callout callout-tip no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -3804,9 +3670,7 @@ x_5 &amp;= 3 - 0.5x_4 + 3x_6
 </div>
 </div>
 </div>
-</div>
 <div class="fragment">
-<div title="Check">
 <div class="callout callout-caution no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -3816,7 +3680,6 @@ x_5 &amp;= 3 - 0.5x_4 + 3x_6
 <ol type="a">
 <li><span class="math inline">\(x_6 = -1 + 0.5x_4\)</span>. (b) Only <span class="math inline">\(x_4\)</span> raises <span class="math inline">\(x_6\)</span>: it enters, ratio <span class="math inline">\(1.5 / 0.5 = 3\)</span>. (c) <span class="math inline">\((8/3, 5)\)</span>, <span class="math inline">\(Z^* = 33\)</span> (so <span class="math inline">\(Z = 33 - x_5 - 3x_6\)</span>), <span class="math inline">\(\mathbf{y} = (0, 0, 1, 3)\)</span>.</li>
 </ol>
-</div>
 </div>
 </div>
 </div>
@@ -3885,7 +3748,6 @@ x_5 &amp;= 3 - 0.5x_4 + 3x_6
 <h2>Example: The Radiation Therapy Dual</h2>
 <div class="columns">
 <div class="column" style="width:48%;">
-<div title="Primal (lecture 01), a min">
 <div class="callout callout-note no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -3904,9 +3766,7 @@ x_1, x_2 &amp;\ge 0
 </div>
 </div>
 </div>
-</div>
 </div><div class="column" style="width:48%;">
-<div title="Dual, a max">
 <div class="callout callout-note no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -3924,9 +3784,7 @@ y_1 \le 0, \;\; y_2 \text{ free}, \;\; y_3 &amp;\ge 0
 </div>
 </div>
 </div>
-</div>
 </div></div>
-<div title="Dual optimum">
 <div class="callout callout-important no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -3937,11 +3795,9 @@ y_1 \le 0, \;\; y_2 \text{ free}, \;\; y_3 &amp;\ge 0
 </div>
 </div>
 </div>
-</div>
 </section>
 <section id="practice-dual-of-a-mixed-lp" class="slide level2">
 <h2>Practice: Dual of a Mixed LP</h2>
-<div title="Practice Problem">
 <div class="callout callout-tip no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -3961,9 +3817,7 @@ x_1 \ge 0, \;\; &amp;x_2 \text{ free}
 </div>
 </div>
 </div>
-</div>
 <div class="fragment">
-<div title="Check">
 <div class="callout callout-caution no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -3971,7 +3825,6 @@ x_1 \ge 0, \;\; &amp;x_2 \text{ free}
 </div>
 <div class="callout-content">
 <p><span class="math inline">\(\min\, W = 10y_1 + 4y_2 + y_3\)</span> s.t. <span class="math inline">\(y_1 + 2y_2 + y_3 \ge 4\)</span>, <span class="math inline">\(\;2y_1 + y_2 - y_3 = 3\)</span>, <span class="math inline">\(\;y_1 \ge 0\)</span>, <span class="math inline">\(y_2 \le 0\)</span>, <span class="math inline">\(y_3\)</span> free. Both optima equal 25.</p>
-</div>
 </div>
 </div>
 </div>
@@ -3993,7 +3846,6 @@ x_1 \ge 0, \;\; &amp;x_2 \text{ free}
 </section>
 <section id="summary" class="slide level2">
 <h2>Summary</h2>
-<div title="Core takeaways">
 <div class="callout callout-caution no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -4011,11 +3863,9 @@ x_1 \ge 0, \;\; &amp;x_2 \text{ free}
 </div>
 </div>
 </div>
-</div>
 </section>
 <section id="summary-watch-out-for" class="slide level2">
 <h2>Summary: Watch Out For</h2>
-<div title="Watch out for">
 <div class="callout callout-caution no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -4032,8 +3882,6 @@ x_1 \ge 0, \;\; &amp;x_2 \text{ free}
 </div>
 </div>
 </div>
-</div>
-<div title="Bottom line">
 <div class="callout callout-important no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -4041,7 +3889,6 @@ x_1 \ge 0, \;\; &amp;x_2 \text{ free}
 </div>
 <div class="callout-content">
 <p>The primal says what to do. The dual says what each resource is worth.</p>
-</div>
 </div>
 </div>
 </div>
@@ -4109,7 +3956,7 @@ Gurobi attributes <code>Pi</code>, <code>RC</code>, <code>SARHSLow</code>, <code
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
 'pdfMaxPagesPerSlide': 1,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\">\u003ckbd>b\u003c/kbd> Toggle Chalkboard\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"6\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\">\u003ckbd>c\u003c/kbd> Toggle Notes Canvas\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"7\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\">\u003ckbd>d\u003c/kbd> Download Drawings\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"8\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'chalkboard': {"buttons":true,"theme":"whiteboard","background":["rgba(127,127,127,.1)","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4//8/AAX+Av4N70a4AAAAAElFTkSuQmCC"],"grid":false,"boardmarkerWidth":4,"boardmarkers":[{"color":"rgba(0,0,0,1)","cursor":"crosshair"},{"color":"rgba(214,0,28,1)","cursor":"crosshair"},{"color":"rgba(29,65,88,1)","cursor":"crosshair"},{"color":"rgba(26,122,74,1)","cursor":"crosshair"},{"color":"rgba(205,172,56,1)","cursor":"crosshair"},{"color":"rgba(0,129,206,1)","cursor":"crosshair"}],"chalks":[{"color":"rgba(0,0,0,1)","cursor":"crosshair"},{"color":"rgba(214,0,28,1)","cursor":"crosshair"},{"color":"rgba(29,65,88,1)","cursor":"crosshair"},{"color":"rgba(26,122,74,1)","cursor":"crosshair"},{"color":"rgba(205,172,56,1)","cursor":"crosshair"},{"color":"rgba(0,129,206,1)","cursor":"crosshair"}],"rememberColor":[true,true]},
 'smaller': false,
  
@@ -4328,7 +4175,17 @@ Gurobi attributes <code>Pi</code>, <code>RC</code>, <code>SARHSLow</code>, <code
          rather than Reveal's raw slide index. A blank slide (`## {.blank}`)
          is the one exception: it counts, and carries no footline.
 
-         Delete this file and drop `include-after-body` from _quarto.yml to
+         BACKUP SLIDES (round 163). Frames after a level-1 heading marked
+         `{.appendix}` leave the main count, as Beamer's appendixnumberbeamer
+         leaves them: the last content frame before the appendix reads
+         "24 / 24", and the appendix numbers its own frames "A1 / A6" to
+         "A6 / A6", so a speaker taking questions can name a backup slide.
+         The next level-1 heading without the class returns to the main
+         count (the gallery's plot recipes follow its appendix). Until round
+         163 the count ran straight through the appendix, so a talk with
+         fifteen backup slides showed "24 / 39" on its conclusion.
+
+         Delete this file and drop its `include-after-body` entry from _extension.yml to
          run the theme on bundled Quarto assets alone. You lose the centre
          slot, the progress bar and the printed footline; nothing else
          changes.
@@ -4376,19 +4233,34 @@ Gurobi attributes <code>Pi</code>, <code>RC</code>, <code>SARHSLow</code>, <code
       // slide into a .pdf-page, so slide.parentElement is no longer the
       // level-1 stack and a nesting lookup returns nothing. Document order
       // survives the move.
+      //
+      // A level-1 heading opens or closes the appendix: `.appendix` on it
+      // opens one, a level-1 heading without the class closes it. Its frames
+      // are counted apart (BACKUP SLIDES in the header).
       function buildIndex() {
-        var slides = allSlides(), n = 0, total = 0, section = "", map = new Map();
-        slides.forEach(function (s) { if (isCountable(s)) total++; });
+        var slides = allSlides(), map = new Map();
+        var main = 0, total = 0, app = 0, appTotal = 0, inApp = false, section = "";
+        function opens(s) {
+          if (s.classList.contains("level1")) inApp = s.classList.contains("appendix");
+        }
         slides.forEach(function (s) {
+          opens(s);
+          if (isCountable(s)) { if (inApp) appTotal++; else total++; }
+        });
+        inApp = false;
+        slides.forEach(function (s) {
+          opens(s);
           if (s.classList.contains("level1")) {
             var h1 = s.querySelector(":scope > h1");
             section = h1 ? h1.textContent.trim() : section;
           }
-          if (s.classList.contains("appendix")) section = "";
-          if (isCountable(s)) n++;
+          if (inApp) section = "";
+          if (isCountable(s)) { if (inApp) app++; else main++; }
           map.set(s, {
-            n: n,
-            total: total || 1,
+            label: inApp ? "A" + app + " / A" + appTotal : main + " / " + total,
+            // A section page fills its rule to where the main deck has
+            // reached; inside the appendix, the main deck is done.
+            progress: inApp ? 1 : main / (total || 1),
             counted: isCountable(s),
             section: isCountable(s) ? section : ""
           });
@@ -4455,7 +4327,7 @@ Gurobi attributes <code>Pi</code>, <code>RC</code>, <code>SARHSLow</code>, <code
       function paintProgress(map) {
         map.forEach(function (info, s) {
           var span = s.querySelector(":scope > .rpi-progress > span");
-          if (span) span.style.width = (100 * info.n / info.total).toFixed(2) + "%";
+          if (span) span.style.width = (100 * info.progress).toFixed(2) + "%";
         });
       }
 
@@ -4483,7 +4355,7 @@ Gurobi attributes <code>Pi</code>, <code>RC</code>, <code>SARHSLow</code>, <code
           mid.textContent = info.section;
           var right = document.createElement("span");
           right.className = "rpi-pf-right";
-          right.textContent = info.n + " / " + info.total;
+          right.textContent = info.label;
           bar.appendChild(left); bar.appendChild(mid); bar.appendChild(right);
           s.appendChild(bar);
         });
@@ -4564,7 +4436,7 @@ Gurobi attributes <code>Pi</code>, <code>RC</code>, <code>SARHSLow</code>, <code
     </script>
     <!-- ============================================================
          mermaid-centre.html
-         Loaded through `include-after-body` in _quarto.yml, after
+         Loaded through `include-after-body` in _extension.yml, after
          rpi-footer.html. Local, inline, dependency-free.
 
          WHAT IS WRONG
@@ -4728,7 +4600,7 @@ Gurobi attributes <code>Pi</code>, <code>RC</code>, <code>SARHSLow</code>, <code
     </script>
     <!-- ============================================================
          rpi-chalkboard.html
-         Loaded through `include-after-body` in _quarto.yml. Local, inline,
+         Loaded through `include-after-body` in _extension.yml. Local, inline,
          dependency-free. Everything here sits on top of reveal-chalkboard;
          none of it patches the plugin.
 
@@ -4998,7 +4870,7 @@ Gurobi attributes <code>Pi</code>, <code>RC</code>, <code>SARHSLow</code>, <code
     </script>
     <!-- ============================================================
          rpi-menu.html
-         Loaded through `include-after-body` in _quarto.yml. Local, inline,
+         Loaded through `include-after-body` in _extension.yml. Local, inline,
          dependency-free.
 
          Trims three entries out of the menu's Tools panel and unbinds the
@@ -5017,7 +4889,7 @@ Gurobi attributes <code>Pi</code>, <code>RC</code>, <code>SARHSLow</code>, <code
            3 togglePdfExport
 
          The string is assembled by Quarto's Lua filter from which plugins are
-         active, so `_quarto.yml` has no key that drops an entry and the
+         active, so no format key drops an entry and the
          numbering shifts if a plugin is turned off. The entries below are
          therefore matched on HANDLER NAME, never on `data-item`.
 
@@ -5046,6 +4918,21 @@ Gurobi attributes <code>Pi</code>, <code>RC</code>, <code>SARHSLow</code>, <code
          would black the screen instead of opening the board. Removing the
          menu row is the part that was asked for; the key stays useful.
 
+         SPEAKER VIEW BACK, FOR TALKS (round 163). A talk is given from a
+         laptop beside a projector, where Speaker View is the point: the
+         notes, the next slide and a clock on the laptop, the deck on the
+         wall. A project or document that sets the flag below before this
+         file runs keeps the menu row and S:
+
+             format:
+               slide-deck-revealjs:
+                 include-in-header:
+                   - text: '<script>window.RPI_SPEAKER_VIEW = true;</script>'
+
+         The `text:` form needs no file, and it merges with the extension's
+         own include-in-header list rather than replacing it. Courses leave
+         it unset: in a classroom with one screen the trap above still holds.
+
          Delete this file and drop it from `include-after-body` to get the
          full Tools panel and both keys back.
          ============================================================ -->
@@ -5061,6 +4948,8 @@ Gurobi attributes <code>Pi</code>, <code>RC</code>, <code>SARHSLow</code>, <code
         toggleChalkboard: null,   // menu row only: B belongs to the board
         downloadDrawings: 68      // D
       };
+      // A talk keeps Speaker View; SPEAKER VIEW BACK in the header.
+      if (window.RPI_SPEAKER_VIEW === true) delete DROP.speakerMode;
 
       function trimMenu() {
         var gone = 0;
@@ -5432,11 +5321,30 @@ Gurobi attributes <code>Pi</code>, <code>RC</code>, <code>SARHSLow</code>, <code
           var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
           var mailtoRegex = new RegExp(/^mailto:/);
             var filterRegex = new RegExp('/' + window.location.host + '/');
+          const newWindowLabel = "(opens in a new tab)";
+          const newWindowNoteId = "quarto-ext-newwindow-label";
+          // Links reference one hidden label through aria-describedby, so the
+          // announcement never changes their accessible name.
+          var describeNewWindow = (link) => {
+            if (!window.document.getElementById(newWindowNoteId)) {
+              var newWindowNote = window.document.createElement("span");
+              newWindowNote.id = newWindowNoteId;
+              newWindowNote.hidden = true;
+              newWindowNote.textContent = newWindowLabel;
+              window.document.body.appendChild(newWindowNote);
+            }
+            var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+            if (!describedBy.includes(newWindowNoteId)) {
+              describedBy.push(newWindowNoteId);
+              link.setAttribute("aria-describedby", describedBy.join(" "));
+            }
+          }
           var isInternal = (href) => {
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -5450,8 +5358,70 @@ Gurobi attributes <code>Pi</code>, <code>RC</code>, <code>SARHSLow</code>, <code
                 if (link.getAttribute("rel") === null) {
                   link.setAttribute("rel", "noopener");
                 }
+                describeNewWindow(link);
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -5465,6 +5435,7 @@ Gurobi attributes <code>Pi</code>, <code>RC</code>, <code>SARHSLow</code>, <code
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;
