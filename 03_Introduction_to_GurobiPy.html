@@ -35,7 +35,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="03_Introduction_to_GurobiPy_files/libs/revealjs/dist/theme/quarto-c34a6d614cb407f2d4b386b990a45b75.css">
+  <link rel="stylesheet" href="03_Introduction_to_GurobiPy_files/libs/revealjs/dist/theme/quarto-31ab07df198f43d305cc3f7019b56524.css">
   <link href="03_Introduction_to_GurobiPy_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="03_Introduction_to_GurobiPy_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="03_Introduction_to_GurobiPy_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -895,7 +895,7 @@ Sebastian Souyris
 </table>
 <p>Result: farms 1, 2, 4 and 6 for $2,082,300, the Excel answer.</p>
 </section>
-<section id="set-covering-example-1-of-4" class="slide level2">
+<section id="set-covering-example-1-of-4" class="slide level2" style="--fig-max-h: 320px">
 <h2>Set Covering Example (1 of 4)</h2>
 <p>APS wants to construct the minimum set of new hubs in these twelve cities such that there is a hub within 300 miles of every city:</p>
 <!-- THE TWELVE CITIES ON A MAP, so the coverage table on the next slide
@@ -919,7 +919,7 @@ Sebastian Souyris
 
      The two pale tints are chosen to sit under $deckblue rather than
      taken from theme.scss, which defines no land colour. -->
-<div id="8f475baf" class="cell" data-execution_count="1">
+<div id="1f1a9384" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1413,6 +1413,7 @@ x_i = 0 \text{ or } 1 \quad \text{for all } i = 1, \dots, 12
      the notebook demonstrates. The same file is served from
      https://ssouyris.com/MGMT_6460/Data/ if a student cannot reach
      GitHub. IT MUST BE PUBLISHED FIRST; the link 404s until then. -->
+<div class="compact">
 <div class="callout callout-tip no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1424,6 +1425,8 @@ x_i = 0 \text{ or } 1 \quad \text{for all } i = 1, \dots, 12
 </div>
 </div>
 </div>
+</div>
+<div class="compact">
 <div class="callout callout-caution no-icon callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1436,6 +1439,7 @@ x_i = 0 \text{ or } 1 \quad \text{for all } i = 1, \dots, 12
 <li><strong>Step 3.</strong> Solve <code>m.relax()</code>. If the bound equals your objective, you have <strong>proved</strong> the number minimal rather than merely found it.</li>
 <li><strong>Step 4.</strong> Repeat above 250,000 people, which is 93 cities. Does the tighter radius cost more hubs than the larger city list saves?</li>
 </ul>
+</div>
 </div>
 </div>
 </div>
