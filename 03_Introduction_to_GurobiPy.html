@@ -35,7 +35,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="03_Introduction_to_GurobiPy_files/libs/revealjs/dist/theme/quarto-31ab07df198f43d305cc3f7019b56524.css">
+  <link rel="stylesheet" href="03_Introduction_to_GurobiPy_files/libs/revealjs/dist/theme/quarto-d7749f958ec85bcd674032ad8a6f1ddb.css">
   <link href="03_Introduction_to_GurobiPy_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="03_Introduction_to_GurobiPy_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="03_Introduction_to_GurobiPy_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -667,6 +667,186 @@
   <script src="ojs-libs/htl.min.js"></script>
   <script src="ojs-libs/plot.umd.min.js"></script>
   <script src="ojs-libs/inputs.min.js"></script>
+  <!-- ============================================================
+       _extensions/slide-deck/step-animations.html
+
+       A drawing that advances with the slide's fragments (round 171).
+
+       WHAT IT GIVES A DECK
+         rpiSteps(id, {init, render, print})   ties a drawing to a slide
+         rpiAnim.tween / rpiAnim.cancel        one running animation per drawing
+         rpiPlane(el, {...})                   a first-quadrant plot in SVG
+
+       The slide holds an empty `::: {#my-plot .step-plot}` div and ordinary
+       `.fragment` elements. The deck registers the drawing under the div's id:
+
+         init(el, sec)       once, the first time the slide shows
+         render(k, animate)  on every press: k steps are showing, 0 on arrival
+         print               the step a PDF shows; the last one if absent
+
+       `animate` is true only on a forward press. Going back, jumping to the
+       slide and ?print-pdf all pass false, and render() must then draw step k
+       at once: an animation replayed backward makes the class wait. The same
+       render(k, false) is what lets a slide open at any step.
+
+       k is the highest visible fragment index plus one, so fragments that
+       share an index are one step. Set `fragment-index` from 0 by hand: the
+       copy check-layout.py measures has its `fragment` classes stripped, and
+       Reveal numbers only elements that carry the class.
+
+       WHY FRAGMENTS and not a key handler: the clicker, the menu, Speaker
+       View and the slide's URL already speak fragments, so all of them drive
+       the drawing with no further code.
+
+       WHY <head>: a figure's script sits on its slide and calls rpiSteps
+       while the body parses, before any include-after-body file has run.
+
+       The gallery's "Step Animations" section holds two worked figures. The
+       idea is Danielle Ripsman's talk "Walking the Corners"; the code is
+       written from scratch, since no license was found on the talk's.
+
+       TO REMOVE: delete this file, its line in _extension.yml, section 13f
+       of theme.scss and the gallery section.
+       ============================================================ -->
+  <script>
+  (function () {
+    "use strict";
+    var NS = "http://www.w3.org/2000/svg", drawings = {};
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    window.rpiSteps = function (id, drawing) { drawings[id] = drawing; };
+
+    var A = window.rpiAnim = {
+      smooth: function (t) { return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2; },
+      // Calls fn(e) each frame, e easing from 0 to 1 over ms milliseconds.
+      // One tween per owner: a new one replaces the last, so fast clicking
+      // cannot leave two fighting over the same line.
+      tween: function (owner, ms, fn) {
+        A.cancel(owner);
+        var t0 = null;
+        var frame = function (ts) {
+          if (t0 === null) t0 = ts;
+          var t = Math.min(1, (ts - t0)/ms);
+          owner._raf = t < 1 ? requestAnimationFrame(frame) : 0;
+          fn(A.smooth(t));
+        };
+        owner._raf = requestAnimationFrame(frame);
+      },
+      cancel: function (owner) {
+        if (owner._raf) cancelAnimationFrame(owner._raf);
+        owner._raf = 0;
+      }
+    };
+
+    // Options: xmax, ymax, step (grid spacing), alt (read by screen readers).
+    // Everything it returns takes data units. Colours of the axes, grid and
+    // text come from theme.scss section 13f.
+    window.rpiPlane = function (el, o) {
+      var W = 560, H = 400, left = 38, right = 34, top = 26, bottom = 30;
+      var X = function (x) { return left + x*(W - left - right)/o.xmax; };
+      var Y = function (y) { return H - bottom - y*(H - top - bottom)/o.ymax; };
+      var create = function (tag, attrs, parent) {
+        var e = document.createElementNS(NS, tag);
+        for (var k in attrs) e.setAttribute(k, attrs[k]);
+        return parent.appendChild(e);
+      };
+      var svg = create("svg", {viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": o.alt || ""}, el);
+      var make = function (tag, attrs) { return create(tag, attrs, svg); };
+
+      for (var v = 0; v <= o.xmax; v += o.step) {
+        if (v) make("line", {x1: X(v), x2: X(v), y1: Y(0), y2: Y(o.ymax), class: "sp-grid"});
+        make("text", {x: X(v), y: Y(0) + 21, "text-anchor": "middle"}).textContent = v;
+      }
+      for (v = o.step; v <= o.ymax; v += o.step) {
+        make("line", {x1: X(0), x2: X(o.xmax), y1: Y(v), y2: Y(v), class: "sp-grid"});
+        make("text", {x: X(0) - 8, y: Y(v) + 6, "text-anchor": "end"}).textContent = v;
+      }
+      make("path", {d: "M" + X(0) + "," + Y(o.ymax) + "V" + Y(0) + "H" + X(o.xmax), class: "sp-axis"});
+      [[X(o.xmax) + 8, Y(0) + 6, "1"], [X(0) - 8, Y(o.ymax) - 10, "2"]].forEach(function (q) {
+        var name = make("text", {x: q[0], y: q[1], class: "sp-name"});
+        name.textContent = "x";
+        create("tspan", {dy: 5}, name).textContent = q[2];
+      });
+
+      return {
+        svg: svg, X: X, Y: Y, make: make,
+        path: function (pts, close) {
+          return pts.map(function (p, i) {
+            return (i ? "L" : "M") + X(p[0]).toFixed(2) + "," + Y(p[1]).toFixed(2);
+          }).join("") + (close && pts.length ? "Z" : "");
+        },
+        text: function (x, y, s, attrs) {
+          var t = make("text", Object.assign({x: X(x), y: Y(y), class: "sp-fade"}, attrs));
+          t.textContent = s;
+          return t;
+        },
+        show: function (e, on) { e.style.opacity = on ? 1 : 0; },
+        // The part of a convex polygon where a[0] x + a[1] y <= b.
+        clip: function (poly, a, b) {
+          var out = [];
+          poly.forEach(function (p, i) {
+            var q = poly[(i + 1) % poly.length];
+            var f = a[0]*p[0] + a[1]*p[1] - b, g = a[0]*q[0] + a[1]*q[1] - b;
+            if (f <= 1e-9) out.push(p);
+            if ((f < -1e-9 && g > 1e-9) || (f > 1e-9 && g < -1e-9))
+              out.push([p[0] + f/(f - g)*(q[0] - p[0]), p[1] + f/(f - g)*(q[1] - p[1])]);
+          });
+          return out;
+        }
+      };
+    };
+
+    function stepOf(sec, selector) {
+      var k = 0;
+      sec.querySelectorAll(selector).forEach(function (f) {
+        k = Math.max(k, Number(f.getAttribute("data-fragment-index")) + 1);
+      });
+      return k;
+    }
+
+    function draw(sec, animate, print) {
+      if (!sec) return;
+      sec.querySelectorAll(".step-plot").forEach(function (el) {
+        var d = drawings[el.id];
+        if (!d) return;
+        if (!d._ready) { d._ready = true; d.init(el, sec); }
+        A.cancel(d);
+        animate = animate && !still.matches;
+        el.classList.toggle("sp-snap", !animate);
+        var k = !print ? stepOf(sec, ".fragment.visible")
+              : d.print !== undefined ? d.print : stepOf(sec, "[data-fragment-index]");
+        d.render(k, animate);
+      });
+    }
+
+    window.addEventListener("load", function () {
+      if (!window.Reveal || !document.querySelector(".step-plot")) return;
+      // Reveal ignores the arrow keys while an input has focus, so a slider
+      // would hold the clicker after a drag. Give focus back on release.
+      document.addEventListener("change", function (e) {
+        if (e.target.matches("input.step-slider")) e.target.blur();
+      });
+      var start = function () {
+        if (/print-pdf/.test(location.search)) {
+          document.querySelectorAll(".reveal .slides section").forEach(function (s) {
+            if (!s.querySelector("section")) draw(s, false, true);
+          });
+          return;
+        }
+        draw(Reveal.getCurrentSlide(), false);
+        Reveal.on("slidechanged", function (e) {
+          if (e.previousSlide) e.previousSlide.querySelectorAll(".step-plot").forEach(function (el) {
+            if (drawings[el.id]) A.cancel(drawings[el.id]);
+          });
+          draw(e.currentSlide, false);
+        });
+        Reveal.on("fragmentshown", function () { draw(Reveal.getCurrentSlide(), true); });
+        Reveal.on("fragmenthidden", function () { draw(Reveal.getCurrentSlide(), false); });
+      };
+      if (Reveal.isReady()) start(); else Reveal.on("ready", start);
+    });
+  })();
+  </script>
   <!-- ============================================================
        noindex.html
        Keeps the published course out of search results.
